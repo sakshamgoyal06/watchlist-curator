@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: movie-recommendation-agent
+    runtime: python3
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        value: whatsapp:+14155238886
+      - key: DATABASE_URL
+        value: sqlite:///./movie_bot.db
+      - key: APP_NAME
+        value: Movie Recommendation Agent
+      - key: DEBUG
+        value: false
+      - key: OPENAI_MODEL
+        value: gpt-3.5-turbo
+      - key: OPENAI_TEMPERATURE
+        value: 0.7
+      - key: MAX_TOKENS
+        value: 1000
+      - key: MAX_CANDIDATES
+        value: 10
+      - key: RECOMMENDATION_COUNT
+        value: 3

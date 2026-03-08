@@ -1,0 +1,16 @@
+# Python cache/artifacts
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local environment/secrets
+.env
+
+# Local database and generated files
+*.db
+data/*checkpoint*.json
+
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
