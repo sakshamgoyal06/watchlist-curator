@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "yt-music": {
+      "command": "/ABSOLUTE/PATH/TO/yt-music-mcp/.venv/bin/python",
+      "args": ["-m", "yt_music_mcp"],
+      "cwd": "/ABSOLUTE/PATH/TO/yt-music-mcp",
+      "env": {
+        "YTMUSIC_AUTH_FILE": "/ABSOLUTE/PATH/TO/yt-music-mcp/config/browser.json"
+      }
+    }
+  }
+}

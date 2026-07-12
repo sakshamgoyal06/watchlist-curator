@@ -6,6 +6,12 @@ __pycache__/
 
 # Local environment/secrets
 .env
+.venv/
+venv/
+
+# MCP auth credentials
+**/browser.json
+**/oauth.json
 
 # Local database and generated files
 *.db
